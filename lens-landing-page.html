@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lens by Alloy.ai - AI-Powered Sales Intelligence for Consumer Brands</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: #ffffff;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .cta-button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            background: #1d4ed8;
+        }
+
+        .cta-button-secondary {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+
+        .cta-button-secondary:hover {
+            background: #eff6ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: #f8fafc;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 48px;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            font-size: 18px;
+            color: #64748b;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            line-height: 1.8;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: #f8fafc;
+            padding: 80px 0;
+        }
+
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .benefit-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .benefit-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1e293b;
+        }
+
+        .benefit-item p {
+            color: #64748b;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e293b;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .features-grid,
+            .benefits-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Lens by Alloy.ai</div>
+                <a href="#demo" class="cta-button">Request Demo</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Turn Customer Data Into Sales Velocity</h1>
+            <p>The AI-powered intelligence platform that gives consumer brand sales leaders the insights they need to close faster, scale smarter, and drive predictable growth.</p>
+            <div class="hero-buttons">
+                <a href="#demo" class="cta-button">Get a Demo</a>
+                <a href="#features" class="cta-button cta-button-secondary">See How It Works</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>43%</h3>
+                    <p>Increase in Sales Velocity</p>
+                </div>
+                <div class="stat-item">
+                    <h3>28%</h3>
+                    <p>Higher Win Rates</p>
+                </div>
+                <div class="stat-item">
+                    <h3>60%</h3>
+                    <p>Faster Deal Cycles</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Hours Saved Per Rep/Week</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Built for Sales Leaders Who Demand Results</h2>
+            <p class="section-subtitle">Lens gives you real-time visibility into what's working, what's not, and where your team should focus next.</p>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Predictive Account Scoring</h3>
+                    <p>AI-powered algorithms analyze hundreds of signals to identify your highest-value opportunities and predict which accounts are ready to buy.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Real-Time Pipeline Intelligence</h3>
+                    <p>Get instant visibility into pipeline health, deal risks, and revenue forecasts with AI-driven insights that help you stay ahead of quota.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Automated Sales Insights</h3>
+                    <p>Stop digging through spreadsheets. Lens surfaces actionable insights automatically, so your team knows exactly where to focus their efforts.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Customer Behavior Analytics</h3>
+                    <p>Understand buying patterns, preferences, and trends across your consumer base to inform strategy and drive personalized engagement.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Territory Optimization</h3>
+                    <p>Leverage AI to optimize territory assignments, balance workloads, and ensure your reps are working the right accounts at the right time.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Performance Dashboards</h3>
+                    <p>Track KPIs that matter with customizable dashboards designed for sales leadership. Make data-driven decisions in seconds, not hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Why VPs of Sales Choose Lens</h2>
+            <p class="section-subtitle">Purpose-built for the unique challenges of consumer brand sales teams</p>
+
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>🚀 Accelerate Revenue Growth</h4>
+                    <p>Drive predictable revenue with AI-powered forecasting and pipeline management that helps you hit targets quarter after quarter.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <h4>💡 Make Smarter Decisions</h4>
+                    <p>Replace gut feelings with data-driven insights. Lens analyzes millions of data points to help you allocate resources where they'll have the biggest impact.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <h4>⏱️ Save Time on Admin</h4>
+                    <p>Your reps spend 10+ hours per week on reporting and research. Lens automates the busywork so they can focus on selling.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <h4>🎓 Coach More Effectively</h4>
+                    <p>Identify skill gaps, track rep performance, and deliver targeted coaching with insights that show you exactly where your team needs support.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <h4>🔗 Integrate Seamlessly</h4>
+                    <p>Works with your existing tech stack. Connects to Salesforce, HubSpot, and all the tools your team already uses.</p>
+                </div>
+
+                <div class="benefit-item">
+                    <h4>📱 Access Anywhere</h4>
+                    <p>Cloud-based platform with mobile access means your team has critical insights at their fingertips, whether they're in the office or in the field.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="demo">
+        <div class="container">
+            <h2>Ready to Transform Your Sales Organization?</h2>
+            <p>Join leading consumer brands that are already using Lens to drive revenue growth.</p>
+            <a href="mailto:sales@alloy.ai?subject=Lens Demo Request" class="cta-button">Schedule Your Demo Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Alloy.ai. All rights reserved. | Lens - AI-Powered Sales Intelligence</p>
+        </div>
+    </footer>
+</body>
+</html>
